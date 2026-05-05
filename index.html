@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sw">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nakhlat | Luxury Clothes & Bags</title>
+    <title>Nakhlat | Mavazi na Mikoba ya Kifahari</title>
     <style>
-        /* Base Styles */
         :root {
-            --gold: #c5a059;
+            --gold: #b8924e;
             --dark: #1a1a1a;
-            --light: #f9f9f9;
+            --light-tan: #f4f1ea;
             --white: #ffffff;
         }
 
@@ -17,13 +16,13 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Georgia', serif; /* Font ya kifahari zaidi */
         }
 
         body {
             background-color: var(--white);
             color: var(--dark);
-            line-height: 1.6;
+            line-height: 1.8;
         }
 
         /* Navigation */
@@ -31,7 +30,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 10%;
+            padding: 1.5rem 8%;
             background: var(--white);
             border-bottom: 1px solid #eee;
             position: sticky;
@@ -40,11 +39,10 @@
         }
 
         .logo {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: bold;
-            letter-spacing: 3px;
+            letter-spacing: 4px;
             color: var(--dark);
-            text-transform: uppercase;
         }
 
         .nav-links a {
@@ -52,17 +50,15 @@
             color: var(--dark);
             margin-left: 2rem;
             font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
         }
 
         /* Hero Section */
         .hero {
-            height: 80vh;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
                         url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2070') center/cover;
             display: flex;
             flex-direction: column;
@@ -72,175 +68,167 @@
             text-align: center;
         }
 
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            letter-spacing: 5px;
+        .hero h1 { font-size: 4.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.5rem; font-style: italic; }
+
+        /* Story Section */
+        .story-section {
+            padding: 5rem 15%;
+            text-align: center;
+            background-color: var(--light-tan);
         }
 
-        .hero p {
+        .story-section h2 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+        }
+
+        .story-text {
             font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            background: var(--gold);
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: transform 0.3s;
-        }
-
-        .btn:hover {
-            transform: scale(1.05);
+            max-width: 800px;
+            margin: 0 auto;
+            color: #444;
         }
 
         /* Products Section */
-        .container {
-            padding: 5rem 10%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+        .container { padding: 5rem 8%; }
+        .section-title { text-align: center; margin-bottom: 3.5rem; }
+        .section-title h2 { font-size: 2.5rem; letter-spacing: 2px; text-transform: uppercase; }
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
         }
 
-        .product-card {
-            background: var(--light);
-            padding: 1rem;
-            text-align: center;
-            transition: box-shadow 0.3s;
-        }
-
-        .product-card:hover {
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
+        .product-card { text-align: center; }
         .product-image {
             width: 100%;
-            height: 350px;
-            background-color: #ddd;
-            margin-bottom: 1rem;
+            height: 450px;
             object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 1px solid #eee;
         }
 
-        .price {
-            color: var(--gold);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
+        .price { color: var(--gold); font-weight: bold; font-size: 1.3rem; margin-top: 5px; }
 
-        /* Footer */
-        footer {
+        /* Contact Section */
+        .contact-box {
             background: var(--dark);
             color: white;
-            padding: 3rem 10%;
+            padding: 4rem 8%;
             text-align: center;
         }
 
-        .footer-content p {
-            opacity: 0.7;
-            font-size: 0.9rem;
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
         }
 
-        /* Mobile Adjustments */
+        .contact-item {
+            font-size: 1.2rem;
+            border: 1px solid var(--gold);
+            padding: 1rem 2rem;
+        }
+
+        .contact-item span { color: var(--gold); display: block; font-size: 0.8rem; text-transform: uppercase; }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            background: #111;
+            color: #777;
+        }
+
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
+            .story-section { padding: 3rem 8%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
     <nav>
         <div class="logo">NAKHLAT</div>
         <div class="nav-links">
-            <a href="#clothes">Clothes</a>
-            <a href="#bags">Bags</a>
-            <a href="#about">Our Story</a>
-            <a href="#contact">Contact</a>
+            <a href="#story">Kuhusu Sisi</a>
+            <a href="#products">Mkusanyiko</a>
+            <a href="#contact">Mawasiliano</a>
         </div>
     </nav>
 
-    <!-- Hero -->
     <header class="hero">
         <h1>NAKHLAT</h1>
-        <p>Premium Fabric. Timeless Style.</p>
-        <a href="#clothes" class="btn">SHOP COLLECTION</a>
+        <p>Ustawi, Uzuri na Utamaduni</p>
     </header>
 
-    <!-- Clothes Section -->
-    <section class="container" id="clothes">
-        <div class="section-title">
-            <h2>Essential Clothes</h2>
-            <p>Designed for comfort, tailored for elegance.</p>
-        </div>
-        <div class="product-grid">
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=600" alt="Clothes 1" class="product-image">
-                <h3>Silk Evening Wrap</h3>
-                <p class="price">$120.00</p>
-            </div>
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600" alt="Clothes 2" class="product-image">
-                <h3>Desert Linen Dress</h3>
-                <p class="price">$185.00</p>
-            </div>
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=600" alt="Clothes 3" class="product-image">
-                <h3>Classic Oversized Coat</h3>
-                <p class="price">$250.00</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bags Section -->
-    <section class="container" id="bags" style="background-color: #fcfcfc;">
-        <div class="section-title">
-            <h2>Signature Bags</h2>
-            <p>Handcrafted leather for every occasion.</p>
-        </div>
-        <div class="product-grid">
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1584917033904-493bb3c39d59?auto=format&fit=crop&q=80&w=600" alt="Bag 1" class="product-image">
-                <h3>Petal Handbag</h3>
-                <p class="price">$310.00</p>
-            </div>
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=600" alt="Bag 2" class="product-image">
-                <h3>Minimalist Tote</h3>
-                <p class="price">$195.00</p>
-            </div>
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600" alt="Bag 3" class="product-image">
-                <h3>Midnight Clutch</h3>
-                <p class="price">$150.00</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <h2>NAKHLAT</h2>
-            <p>Quality in every stitch.</p>
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+        <h2>Hadithi Yetu</h2>
+        <div class="story-text">
+            <p><strong>Nakhlat</strong> (neno la Kiarabu likimaanisha <em>"Miti ya Mitende"</em>) ilizaliwa kutokana na mapenzi ya urembo wa asili na ustahimilivu. Kama vile mtende unavyosimama imara jangwani na kutoa matunda matamu, bidhaa zetu zimeundwa kumpa mteja wetu heshima na mvuto wa kudumu.</p>
             <br>
-            <p>&copy; 2026 Nakhlat Boutique. All rights reserved.</p>
+            <p>Tunachanganya vitambaa vya kisasa na mikoba iliyotengenezwa kwa mikono ili kuhakikisha kila kipande unachovaa kinaelezea hadithi ya mafanikio yako.</p>
         </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="products">
+        <div class="section-title">
+            <h2>Mkusanyiko Wetu</h2>
+        </div>
+
+        <div class="product-grid">
+            <!-- Mavazi -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1561932850-f13404855e53?auto=format&fit=crop&q=80&w=600" alt="Mavazi 1" class="product-image">
+                <h3>Abaya ya Hariri</h3>
+                <p class="price">Tsh 150,000</p>
+            </div>
+
+            <!-- Mikoba -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=600" alt="Mkoba 1" class="product-image">
+                <h3>Mkoba wa Ngozi (Sahara)</h3>
+                <p class="price">Tsh 280,000</p>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=600" alt="Mavazi 2" class="product-image">
+                <h3>Suti ya Linen</h3>
+                <p class="price">Tsh 200,000</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-box" id="contact">
+        <h2>Wasiliana Nasi</h2>
+        <p>Tupo tayari kukuhudumia wakati wowote.</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <span>Piga/WhatsApp</span>
+                +255 700 000 000
+            </div>
+            <div class="contact-item">
+                <span>Barua Pepe</span>
+                info@nakhlat.co.tz
+            </div>
+            <div class="contact-item">
+                <span>Mahali</span>
+                Dar es Salaam, Tanzania
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 NAKHLAT LUXURY. Haki zote zimehifadhiwa.</p>
     </footer>
 
 </body>
